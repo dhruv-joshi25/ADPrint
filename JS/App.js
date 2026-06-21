@@ -68,9 +68,16 @@
     btn.addEventListener("click", () => activateTemplate(btn.dataset.template));
   });
 
-  /* ---------- Live recalculation on any input change ---------- */
+/* ---------- Live recalculation on any input change ---------- */
   document.querySelectorAll(".calc-form input[type=number]").forEach((input) => {
     input.addEventListener("input", recalculate);
+
+    // Select the existing value on focus so a typed digit REPLACES it
+    // instead of appending after it (clicking into "27" and typing "5"
+    // would otherwise produce "275"). Covers mouse click, tab-in, and touch.
+    input.addEventListener("focus", function () {
+      this.select();
+    });
   });
 
   /* ---------- Template B presets: Sheet2 vs Sheet3 default values ---------- */

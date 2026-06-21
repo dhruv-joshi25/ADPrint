@@ -9,7 +9,7 @@
   --panel-raised: #2a2e32;
   --border: #383d42;
   --text: #e9e6df;
-  --text-muted: #9a9d a3;
+  --text-muted: #9a9da3;
   --text-dim: #76797e;
   --ink-amber: #f2a93b;
   --ink-amber-dim: #c98a2e;
@@ -23,7 +23,20 @@
   --radius: 6px;
 }
 
-* { box-sizing: border-box; }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -97,9 +110,15 @@ body {
   display: flex;
   align-items: baseline;
   gap: 0.45rem;
-  transition: color 0.15s ease, background 0.15s ease;
+  transition:
+    background .2s ease,
+    color .2s ease,
+    border-color .2s ease;
 }
-.tab:hover { color: var(--text); }
+.tab:hover {
+  border-color: var(--ink-amber);
+}
+
 .tab.active {
   color: var(--text);
   background: var(--panel-raised);
@@ -149,27 +168,38 @@ body {
   font-size: 0.82rem;
   color: var(--text-muted);
 }
+
 .preset-btn {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: .78rem;
   color: var(--text);
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: 4px;
-  padding: 0.35rem 0.7rem;
+  padding: .45rem .8rem;
   cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease;
+  transition: all .2s ease;
 }
-.preset-btn:hover { border-color: var(--ink-amber); color: var(--ink-amber); }
+
+.preset-btn:hover {
+  color: var(--ink-amber);
+  border-color: var(--ink-amber);
+  background: rgba(242,169,59,.08);
+}
+
+.preset-btn:active {
+  transform: translateY(1px);
+}
 
 /* ============================================================
    Module cards (perforated "ticket stub" divider between sections)
    ============================================================ */
 .module-card {
-  padding-top: 1.25rem;
-  margin-bottom: 0.25rem;
+  padding-top: 1.4rem;
+  margin-bottom: 1.2rem;
   border-top: 1px dashed var(--border);
 }
+
 .module-card:first-of-type { border-top: none; padding-top: 0; }
 
 .module-card h2 {
@@ -182,7 +212,7 @@ body {
 
 .field-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 1rem 1.1rem;
 }
 
@@ -195,24 +225,41 @@ body {
   font-size: 0.8rem;
   color: var(--text-muted);
 }
+
 .field input {
-  font-family: var(--font-mono);
-  font-size: 0.95rem;
-  color: var(--text);
-  background: var(--panel);
+  width: 100%;
+  padding: 0.55rem 0.7rem;
   border: 1px solid var(--border);
   border-radius: 4px;
-  padding: 0.5rem 0.6rem;
-  width: 100%;
+  background: var(--panel);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  transition:
+    border-color .2s ease,
+    box-shadow .2s ease,
+    background-color .2s ease;
 }
+
+.field input:hover {
+  border-color: #565b61;
+}
+
 .field input:focus {
   border-color: var(--ink-amber);
+  box-shadow: 0 0 0 3px rgba(242,169,59,.15);
+  outline: none;
 }
+
+.field input:invalid {
+  border-color: var(--danger);
+}
+
 .field input:disabled {
-  color: var(--text-dim);
+  opacity: .6;
   cursor: not-allowed;
-  opacity: 0.6;
 }
+
 .field.is-disabled label { color: var(--text-dim); }
 .field .cell-ref {
   font-family: var(--font-mono);
@@ -255,11 +302,17 @@ body {
   font-size: 0.82rem;
   color: var(--text-muted);
 }
+
+.result-row:last-child {
+  border-bottom: none;
+}
+
 .result-row dd {
   margin: 0;
   font-family: var(--font-mono);
   font-size: 0.95rem;
   white-space: nowrap;
+  text-align: right;
 }
 .result-row--strong dd {
   color: var(--ink-cyan);
@@ -269,9 +322,10 @@ body {
 /* The final rate, stamped like a job-ticket price tag */
 .final-stamp {
   margin-top: 1.5rem;
-  border: 2px solid var(--ink-amber);
-  border-radius: 4px;
   padding: 1rem;
+  border: 2px solid var(--ink-amber);
+  border-radius: 6px;
+  background: rgba(242,169,59,.04);
   text-align: center;
   transform: rotate(-1deg);
 }
@@ -312,11 +366,55 @@ body {
 /* ============================================================
    Responsive
    ============================================================ */
-@media (max-width: 900px) {
-  .layout {
-    grid-template-columns: 1fr;
-  }
-  .results-panel {
-    position: static;
-  }
+@media (max-width:900px){
+
+.layout{
+    grid-template-columns:1fr;
+}
+
+.results-panel{
+    position:static;
+}
+
+.tabs{
+    flex-wrap:wrap;
+}
+
+.field-grid{
+    grid-template-columns:1fr;
+}
+
+.calc-form{
+    padding:1rem;
+}
+
+.masthead{
+    padding:1.5rem 1rem;
+}
+}
+@media (max-width:900px){
+
+.layout{
+    grid-template-columns:1fr;
+}
+
+.results-panel{
+    position:static;
+}
+
+.tabs{
+    flex-wrap:wrap;
+}
+
+.field-grid{
+    grid-template-columns:1fr;
+}
+
+.calc-form{
+    padding:1rem;
+}
+
+.masthead{
+    padding:1.5rem 1rem;
+}
 }
