@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Printing Cost Calculator</title>
+<link rel="stylesheet" href="/CSS/Styles.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <p class="eyebrow">Job Cost Sheet · Reverse-engineered from Excel</p>
+    <h1>Printing Cost Calculator</h1>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Calculator template">
+  <button class="tab active" id="tab-A" role="tab" aria-selected="true" aria-controls="form-A" data-template="A">
+    Template A <span class="tab-sub">Sheet1</span>
+  </button>
+  <button class="tab" id="tab-B" role="tab" aria-selected="false" aria-controls="form-B" data-template="B">
+    Template B <span class="tab-sub">Sheet2 &amp; Sheet3</span>
+  </button>
+</nav>
+
+<main class="layout">
+
+  <!-- ============ TEMPLATE A FORM (Sheet1) ============ -->
+  <form id="form-A" class="calc-form" data-template="A" role="tabpanel" aria-labelledby="tab-A">
+
+    <p class="form-note">Template A divides Sheet Cost, Liner, Lamination, and Blister Coating by an extra <strong>Box Ups</strong> figure that Template B does not have.</p>
+
+    <section class="module-card">
+      <h2>Sheet Cost</h2>
+      <div class="field-grid">
+        <div class="field"><label for="a-paperWidth">Paper Width</label><input type="number" id="a-paperWidth" step="any" value="27"><span class="cell-ref">D5</span></div>
+        <div class="field"><label for="a-paperHeight">Paper Height</label><input type="number" id="a-paperHeight" step="any" value="24"><span class="cell-ref">D6</span></div>
+        <div class="field"><label for="a-paperGSM">Paper GSM</label><input type="number" id="a-paperGSM" step="any" value="0.35"><span class="cell-ref">D7</span></div>
+        <div class="field"><label for="a-sheetCostFix">Fix</label><input type="number" id="a-sheetCostFix" step="any" value="5000"><span class="cell-ref">D8</span></div>
+        <div class="field"><label for="a-paperRate">Paper Rate</label><input type="number" id="a-paperRate" step="any" value="90"><span class="cell-ref">D9</span></div>
+        <div class="field"><label for="a-sheetCostBoxUps">Box Ups</label><input type="number" id="a-sheetCostBoxUps" step="any" value="8"><span class="cell-ref">D10</span></div>
+      </div>
+    </section>
+
+    <section class="module-card">
+      <h2>Liner</h2>
+      <div class="field-grid">
+        <div class="field"><label for="a-linerWidth">Paper Size W</label><input type="number" id="a-linerWidth" step="any" value="24"><span class="cell-ref">G5</span></div>
+        <div class="field"><label for="a-linerHeight">Paper Size H</label><input type="number" id="a-linerHeight" step="any" value="27"><span class="cell-ref">G6</span></div>
+        <div class="field"><label for="a-linerGSMLayer1">Liner GSM Layer 1</label><input type="number" id="a-linerGSMLayer1" step="any" value="150"><span class="cell-ref">G7</span></div>
+        <div class="field"><label for="a-linerGSMLayer2">Liner GSM Layer 2</label><input type="number" id="a-linerGSMLayer2" step="any" value="150"><span class="cell-ref">G8</span></div>
+        <div class="field"><label for="a-linerFixLayer">Fix Layer</label><input type="number" id="a-linerFixLayer" step="any" value="50"><span class="cell-ref">G9</span></div>
+        <div class="field"><label for="a-linerRate">Liner Rate</label><input type="number" id="a-linerRate" step="any" value="38"><span class="cell-ref">G12</span></div>
+        <div class="field"><label for="a-linerFix1">Fix 1</label><input type="number" id="a-linerFix1" step="any" value="1550"><span class="cell-ref">G13</span></div>
+        <div class="field"><label for="a-linerFix2">Fix 2</label><input type="number" id="a-linerFix2" step="any" value="1000"><span class="cell-ref">G14</span></div>
+        <div class="field"><label for="a-linerBoxUps">Box Ups</label><input type="number" id="a-linerBoxUps" step="any" value="2"><span class="cell-ref">G15</span></div>
+      </div>
+    </section>
+
+    <section class="module-card">
+      <h2>Print</h2>
+      <div class="field-grid">
+        <div class="field"><label for="a-printSmallMech">Small Mech</label><input type="number" id="a-printSmallMech" step="any" value="0.15"><span class="cell-ref">J5</span></div>
+        <div class="field"><label for="a-printBigMech">Big Mech</label><input type="number" id="a-printBigMech" step="any" value="0"><span class="cell-ref">J6</span></div>
+        <div class="field"><label for="a-printFix">Fix</label><input type="number" id="a-printFix" step="any" value="0.1"><span class="cell-ref">J9</span></div>
+        <div class="field"><label for="a-boxPinPastingVariable">Box / Pin Pasting — Variable</label><input type="number" id="a-boxPinPastingVariable" step="any" value="0"><span class="cell-ref">J13</span></div>
+        <div class="field is-disabled">
+          <label for="a-boxPinPastingFixUnused">Box / Pin Pasting — Fix</label>
+          <input type="number" id="a-boxPinPastingFixUnused" step="any" value="0" disabled>
+          <span class="cell-ref">J14 · not used in total (matches source file)</span>
+        </div>
+        <div class="field"><label for="a-pAndTFix">P &amp; T — Fix</label><input type="number" id="a-pAndTFix" step="any" value="0.1"><span class="cell-ref">J17</span></div>
+      </div>
+    </section>
+
+    <section class="module-card">
+      <h2>Lamination</h2>
+      <div class="field-grid">
+        <div class="field"><label for="a-laminationWidth">Paper Size W</label><input type="number" id="a-laminationWidth" step="any" value="20"><span class="cell-ref">M5</span></div>
+        <div class="field"><label for="a-laminationHeight">Paper Size H</label><input type="number" id="a-laminationHeight" step="any" value="30"><span class="cell-ref">M6</span></div>
+        <div class="field"><label for="a-laminationSquRate">SQU. Rate</label><input type="number" id="a-laminationSquRate" step="any" value="0.3"><span class="cell-ref">M7</span></div>
+        <div class="field"><label for="a-laminationFix">Fix</label><input type="number" id="a-laminationFix" step="any" value="100"><span class="cell-ref">M8</span></div>
+        <div class="field"><label for="a-laminationBoxUps">Box Ups</label><input type="number" id="a-laminationBoxUps" step="any" value="8"><span class="cell-ref">M9</span></div>
+      </div>
+    </section>
+
+    <section class="module-card">
+      <h2>Liner Pasting</h2>
+      <div class="field-grid">
+        <div class="field"><label for="a-linerPastingWidth">Paper Size W</label><input type="number" id="a-linerPastingWidth" step="any" value="0"><span class="cell-ref">P5</span></div>
+        <div class="field"><label for="a-linerPastingHeight">Paper Size H</label><input type="number" id="a-linerPastingHeight" step="any" value="28"><span class="cell-ref">P6</span></div>
+        <div class="field"><label for="a-linerPastingSquRate">SQU. Rate</label><input type="number" id="a-linerPastingSquRate" step="any" value="0.1"><span class="cell-ref">P7</span></div>
+        <div class="field"><label for="a-linerPastingFix">Fix</label><input type="number" id="a-linerPastingFix" step="any" value="100"><span class="cell-ref">P8</span></div>
+      </div>
+    </section>
+
+    <section class="module-card">
+      <h2>Blister Coating</h2>
+      <div class="field-grid">
+        <div class="field"><label for="a-blisterWidth">Paper Size W</label><input type="number" id="a-blisterWidth" step="any" value="20"><span class="cell-ref">S5</span></div>
+        <div class="field"><label for="a-blisterHeight">Paper Size H</label><input type="number" id="a-blisterHeight" step="any" value="30"><span class="cell-ref">S6</span></div>
+        <div class="field"><label for="a-blisterSquRate">SQU. Rate</label><input type="number" id="a-blisterSquRate" step="any" value="0.75"><span class="cell-ref">S7</span></div>
+        <div class="field"><label for="a-blisterFix">Fix</label><input type="number" id="a-blisterFix" step="any" value="100"><span class="cell-ref">S8</span></div>
+        <div class="field"><label for="a-blisterBoxUps">Box Ups</label><input type="number" id="a-blisterBoxUps" step="any" value="8"><span class="cell-ref">S9</span></div>
+      </div>
+    </section>
+
+    <section class="module-card">
+      <h2>Profit</h2>
+      <div class="field-grid">
+        <div class="field"><label for="a-profitPercent">Profit %</label><input type="number" id="a-profitPercent" step="any" value="18"><span class="cell-ref">hardcoded in D20 formula</span></div>
+      </div>
+    </section>
+
+  </form>
+
+  <!-- ============ TEMPLATE B FORM (Sheet2 / Sheet3) ============ -->
+  <form id="form-B" class="calc-form" data-template="B" hidden role="tabpanel" aria-labelledby="tab-B">
+
+    <p class="form-note">Template B has no Box Ups field anywhere — it does not exist in Sheet2 or Sheet3.</p>
+
+    <div class="preset-row">
+      <span class="preset-label">Load defaults:</span>
+      <button type="button" class="preset-btn" data-preset="sheet2">Sheet2</button>
+      <button type="button" class="preset-btn" data-preset="sheet3">Sheet3</button>
+    </div>
+
+    <section class="module-card">
+      <h2>Sheet Cost</h2>
+      <div class="field-grid">
+        <div class="field"><label for="b-paperWidth">Paper Width</label><input type="number" id="b-paperWidth" step="any" value="25"><span class="cell-ref">B3 · G3</span></div>
+        <div class="field"><label for="b-paperHeight">Paper Height</label><input type="number" id="b-paperHeight" step="any" value="38"><span class="cell-ref">B4 · G4</span></div>
+        <div class="field"><label for="b-paperGSM">Paper GSM</label><input type="number" id="b-paperGSM" step="any" value="0.25"><span class="cell-ref">B5 · G5</span></div>
+        <div class="field"><label for="b-sheetCostFix">Fix</label><input type="number" id="b-sheetCostFix" step="any" value="1550"><span class="cell-ref">B6 · G6</span></div>
+        <div class="field"><label for="b-paperRate">Paper Rate</label><input type="number" id="b-paperRate" step="any" value="68"><span class="cell-ref">B7 · G7</span></div>
+      </div>
+    </section>
+
+    <section class="module-card">
+      <h2>Liner</h2>
+      <div class="field-grid">
+        <div class="field"><label for="b-linerWidth">Paper Size W</label><input type="number" id="b-linerWidth" step="any" value="38"><span class="cell-ref">E3 · J3</span></div>
+        <div class="field"><label for="b-linerHeight">Paper Size H</label><input type="number" id="b-linerHeight" step="any" value="25"><span class="cell-ref">E4 · J4</span></div>
+        <div class="field"><label for="b-linerGSMLayer1">Liner GSM Layer 1</label><input type="number" id="b-linerGSMLayer1" step="any" value="120"><span class="cell-ref">E5 · J5</span></div>
+        <div class="field"><label for="b-linerGSMLayer2">Liner GSM Layer 2</label><input type="number" id="b-linerGSMLayer2" step="any" value="120"><span class="cell-ref">E6 · J6</span></div>
+        <div class="field"><label for="b-linerFixLayer">Fix Layer</label><input type="number" id="b-linerFixLayer" step="any" value="100"><span class="cell-ref">E7 · J7</span></div>
+        <div class="field"><label for="b-linerRate">Liner Rate</label><input type="number" id="b-linerRate" step="any" value="40"><span class="cell-ref">E9 · J9</span></div>
+        <div class="field"><label for="b-linerFix1">Fix 1</label><input type="number" id="b-linerFix1" step="any" value="1550"><span class="cell-ref">E10 · J10</span></div>
+        <div class="field"><label for="b-linerFix2">Fix 2</label><input type="number" id="b-linerFix2" step="any" value="1000"><span class="cell-ref">E11 · J11</span></div>
+      </div>
+    </section>
+
+    <section class="module-card">
+      <h2>Print</h2>
+      <div class="field-grid">
+        <div class="field"><label for="b-printSmallMech">Small Mech</label><input type="number" id="b-printSmallMech" step="any" value="0"><span class="cell-ref">H3 · M3</span></div>
+        <div class="field"><label for="b-printBigMech">Big Mech</label><input type="number" id="b-printBigMech" step="any" value="1"><span class="cell-ref">H4 · M4</span></div>
+        <div class="field"><label for="b-punchingFix">Punching — Fix</label><input type="number" id="b-punchingFix" step="any" value="0.7"><span class="cell-ref">H7 · M7</span></div>
+        <div class="field"><label for="b-boxPastingVariable">Box Pasting — Variable</label><input type="number" id="b-boxPastingVariable" step="any" value="1"><span class="cell-ref">H10 · M10</span></div>
+        <div class="field"><label for="b-pAndTFix">P &amp; T — Fix</label><input type="number" id="b-pAndTFix" step="any" value="0.1"><span class="cell-ref">H13 · M13</span></div>
+      </div>
+    </section>
+
+    <section class="module-card">
+      <h2>Lamination</h2>
+      <div class="field-grid">
+        <div class="field"><label for="b-laminationWidth">Paper Size W</label><input type="number" id="b-laminationWidth" step="any" value="38"><span class="cell-ref">K3 · P3</span></div>
+        <div class="field"><label for="b-laminationHeight">Paper Size H</label><input type="number" id="b-laminationHeight" step="any" value="25"><span class="cell-ref">K4 · P4</span></div>
+        <div class="field"><label for="b-laminationSquRate">SQU. Rate</label><input type="number" id="b-laminationSquRate" step="any" value="0.3"><span class="cell-ref">K5 · P5</span></div>
+        <div class="field"><label for="b-laminationFix">Fix</label><input type="number" id="b-laminationFix" step="any" value="100"><span class="cell-ref">K6 · P6</span></div>
+      </div>
+    </section>
+
+    <section class="module-card">
+      <h2>Liner Pasting</h2>
+      <div class="field-grid">
+        <div class="field"><label for="b-linerPastingWidth">Paper Size W</label><input type="number" id="b-linerPastingWidth" step="any" value="38"><span class="cell-ref">N3 · S3</span></div>
+        <div class="field"><label for="b-linerPastingHeight">Paper Size H</label><input type="number" id="b-linerPastingHeight" step="any" value="25"><span class="cell-ref">N4 · S4</span></div>
+        <div class="field"><label for="b-linerPastingSquRate">SQU. Rate</label><input type="number" id="b-linerPastingSquRate" step="any" value="0.2"><span class="cell-ref">N5 · S5</span></div>
+        <div class="field"><label for="b-linerPastingFix">Fix</label><input type="number" id="b-linerPastingFix" step="any" value="100"><span class="cell-ref">N6 · S6</span></div>
+      </div>
+    </section>
+
+    <section class="module-card">
+      <h2>Blister Coating</h2>
+      <div class="field-grid">
+        <div class="field"><label for="b-blisterWidth">Paper Size W</label><input type="number" id="b-blisterWidth" step="any" value="0"><span class="cell-ref">Q3 · V3</span></div>
+        <div class="field"><label for="b-blisterHeight">Paper Size H</label><input type="number" id="b-blisterHeight" step="any" value="25"><span class="cell-ref">Q4 · V4</span></div>
+        <div class="field"><label for="b-blisterSquRate">SQU. Rate</label><input type="number" id="b-blisterSquRate" step="any" value="0.3"><span class="cell-ref">Q5 · V5</span></div>
+        <div class="field"><label for="b-blisterFix">Fix</label><input type="number" id="b-blisterFix" step="any" value="100"><span class="cell-ref">Q6 · V6</span></div>
+      </div>
+    </section>
+
+    <section class="module-card">
+      <h2>Profit</h2>
+      <div class="field-grid">
+        <div class="field"><label for="b-profitPercent">Profit %</label><input type="number" id="b-profitPercent" step="any" value="10"><span class="cell-ref">hardcoded in B16/G16 formula</span></div>
+      </div>
+    </section>
+
+  </form>
+
+  <!-- ============ RESULTS PANEL (shared) ============ -->
+  <aside class="results-panel" id="results">
+    <h2 class="results-title">Results</h2>
+
+    <dl class="results-list">
+      <div class="result-row"><dt>Sheet Cost Total</dt><dd id="out-sheetCostTotal">0.0000</dd></div>
+      <div class="result-row"><dt>Liner GSM Total</dt><dd id="out-linerGSMTotal">0.0000</dd></div>
+      <div class="result-row"><dt>Liner Cost Total</dt><dd id="out-linerCostTotal">0.0000</dd></div>
+      <div class="result-row"><dt>Print Cost</dt><dd id="out-printCost">0.0000</dd></div>
+      <div class="result-row"><dt>Lamination Total</dt><dd id="out-laminationTotal">0.0000</dd></div>
+      <div class="result-row"><dt>Liner Pasting Total</dt><dd id="out-linerPastingTotal">0.0000</dd></div>
+      <div class="result-row"><dt>Blister Coating Total</dt><dd id="out-blisterTotal">0.0000</dd></div>
+      <div class="result-row result-row--strong"><dt>Grand Total</dt><dd id="out-grandTotal">0.0000</dd></div>
+      <div class="result-row"><dt>Profit</dt><dd id="out-profit">0.0000</dd></div>
+    </dl>
+
+    <div class="final-stamp">
+      <span class="final-stamp-label">Final Rate</span>
+      <span class="final-stamp-value" id="out-finalRate">0.0000</span>
+    </div>
+  </aside>
+
+</main>
+
+<footer class="site-footer">
+  <p>Logic verified against the original workbook cell-by-cell — see <code>calculator-logic-extraction.md</code> for the full audit trail.</p>
+</footer>
+
+<script src="/JS/Formulas.js"></script>
+<script src="/JS/App.js"></script>
+</body>
+</html>

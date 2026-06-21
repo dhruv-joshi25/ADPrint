@@ -1,0 +1,322 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ============================================================
+   Tokens
+   ============================================================ */
+:root {
+  --bg: #1a1c1f;
+  --panel: #232629;
+  --panel-raised: #2a2e32;
+  --border: #383d42;
+  --text: #e9e6df;
+  --text-muted: #9a9d a3;
+  --text-dim: #76797e;
+  --ink-amber: #f2a93b;
+  --ink-amber-dim: #c98a2e;
+  --ink-cyan: #6fb8b8;
+  --danger: #d9685c;
+
+  --font-display: 'Space Grotesk', 'Inter', sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+
+  --radius: 6px;
+}
+
+* { box-sizing: border-box; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(255,255,255,0.035) 1px, transparent 0);
+  background-size: 22px 22px;
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink-amber);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   Masthead
+   ============================================================ */
+.masthead {
+  border-bottom: 1px solid var(--border);
+  padding: 2.25rem 1.5rem 1.5rem;
+}
+.masthead-inner { max-width: 1180px; margin: 0 auto; }
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-amber);
+  margin: 0 0 0.5rem;
+}
+.masthead h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+/* ============================================================
+   Tabs
+   ============================================================ */
+.tabs {
+  display: flex;
+  gap: 0.5rem;
+  max-width: 1180px;
+  margin: 1.5rem auto 0;
+  padding: 0 1.5rem;
+}
+.tab {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--text-dim);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-bottom: none;
+  border-radius: var(--radius) var(--radius) 0 0;
+  padding: 0.7rem 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.tab:hover { color: var(--text); }
+.tab.active {
+  color: var(--text);
+  background: var(--panel-raised);
+  box-shadow: inset 0 2px 0 var(--ink-amber);
+}
+.tab-sub {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-dim);
+}
+
+/* ============================================================
+   Layout
+   ============================================================ */
+.layout {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 1.5rem 3rem;
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.calc-form {
+  background: var(--panel-raised);
+  border: 1px solid var(--border);
+  border-radius: 0 var(--radius) var(--radius) var(--radius);
+  padding: 1.5rem;
+}
+
+.form-note {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  border-left: 2px solid var(--ink-amber-dim);
+  padding-left: 0.75rem;
+  margin: 0 0 1.5rem;
+}
+
+.preset-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+.preset-label {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+.preset-btn {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.35rem 0.7rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.preset-btn:hover { border-color: var(--ink-amber); color: var(--ink-amber); }
+
+/* ============================================================
+   Module cards (perforated "ticket stub" divider between sections)
+   ============================================================ */
+.module-card {
+  padding-top: 1.25rem;
+  margin-bottom: 0.25rem;
+  border-top: 1px dashed var(--border);
+}
+.module-card:first-of-type { border-top: none; padding-top: 0; }
+
+.module-card h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1rem;
+  color: var(--ink-cyan);
+  margin: 0 0 1rem;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1rem 1.1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.field label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.field input {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.5rem 0.6rem;
+  width: 100%;
+}
+.field input:focus {
+  border-color: var(--ink-amber);
+}
+.field input:disabled {
+  color: var(--text-dim);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.field.is-disabled label { color: var(--text-dim); }
+.field .cell-ref {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-dim);
+  letter-spacing: 0.02em;
+}
+
+/* ============================================================
+   Results panel
+   ============================================================ */
+.results-panel {
+  position: sticky;
+  top: 1.5rem;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+.results-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin: 0 0 1rem;
+}
+
+.results-list { margin: 0; }
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+  gap: 0.75rem;
+}
+.result-row dt {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+.result-row dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+.result-row--strong dd {
+  color: var(--ink-cyan);
+  font-weight: 500;
+}
+
+/* The final rate, stamped like a job-ticket price tag */
+.final-stamp {
+  margin-top: 1.5rem;
+  border: 2px solid var(--ink-amber);
+  border-radius: 4px;
+  padding: 1rem;
+  text-align: center;
+  transform: rotate(-1deg);
+}
+.final-stamp-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-amber-dim);
+  margin-bottom: 0.35rem;
+}
+.final-stamp-value {
+  display: block;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 1.8rem;
+  color: var(--ink-amber);
+}
+
+/* ============================================================
+   Footer
+   ============================================================ */
+.site-footer {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 1.5rem 2.5rem;
+}
+.site-footer p {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+}
+.site-footer code {
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .results-panel {
+    position: static;
+  }
+}
